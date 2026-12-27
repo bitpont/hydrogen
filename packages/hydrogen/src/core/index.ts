@@ -289,6 +289,9 @@ export {
 } from "./shop-pay";
 export type { ShopPayButtonOptions } from "./shop-pay";
 
+export { getBitpontUsdcLinkProps } from "./bitpont-usdc";
+export type { BitpontUsdcSource } from "./bitpont-usdc";
+
 export {
   createPredictiveSearchFormRegister,
   createPredictiveSearchServerHandlers,

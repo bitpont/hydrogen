@@ -12239,6 +12239,68 @@
       "value": "export function defineShopPayButton(): void {\n  if (\n    typeof customElements === \"undefined\" ||\n    typeof HTMLElement === \"undefined\" ||\n    customElements.get(SHOP_PAY_BUTTON_TAG_NAME)\n  ) {\n    return;\n  }\n\n  customElements.define(\n    SHOP_PAY_BUTTON_TAG_NAME,\n    class extends HTMLElement {\n      #connected = false;\n\n      static observedAttributes = SHOP_PAY_BUTTON_OBSERVED_ATTRIBUTES;\n\n      connectedCallback(): void {\n        this.#connected = true;\n        initializeShopPayButtonElement(this, getShopPayButtonOptions(this));\n      }\n\n      attributeChangedCallback(): void {\n        if (!this.#connected || !this.shadowRoot) return;\n        renderShopPayButtonShadowRoot(this.shadowRoot, getShopPayButtonOptions(this));\n      }\n    },\n  );\n}"
     }
   },
+  "GetBitpontUsdcLinkPropsGeneratedType": {
+    "src/core/bitpont-usdc.ts": {
+      "filePath": "src/core/bitpont-usdc.ts",
+      "name": "GetBitpontUsdcLinkPropsGeneratedType",
+      "description": "Builds an optional external link to review a swap or bridge into native USDC before checkout. Only offer this when USDC payments are available to the customer and they ask for funding help. Use a separate anchor labeled with the destination network, Bitpont and the possibility of fees. Keep the cart's checkout link available. Following this link doesn't pay for the order.",
+      "isPublicDocs": true,
+      "params": [
+        {
+          "name": "source",
+          "description": "The customer's selected asset and network. For USDC on Solana or Avalanche C-Chain,\nask the customer to choose a destination network supported by their wallet.",
+          "value": "BitpontUsdcSource",
+          "filePath": "src/core/bitpont-usdc.ts"
+        }
+      ],
+      "returns": {
+        "filePath": "src/core/bitpont-usdc.ts",
+        "description": "Anchor attributes, or `null` for USDC already on a payment network or an unsupported route.",
+        "name": "{ href: string; target: \"_blank\"; rel: \"noopener noreferrer\" } | null",
+        "value": "{ href: string; target: \"_blank\"; rel: \"noopener noreferrer\" } | null"
+      },
+      "value": "export function getBitpontUsdcLinkProps(\n  source: BitpontUsdcSource,\n): { href: string; target: \"_blank\"; rel: \"noopener noreferrer\" } | null {\n  const { asset, network } = source;\n  let href: string;\n\n  if (asset === \"USDC\" && (network === \"avalanche\" || network === \"solana\")) {\n    const { destination } = source;\n    if (destination !== \"polygon\" && !ethNetworks.includes(destination)) return null;\n    href = `https://www.bitpont.com/bridge/${network}/usdc/${destination}/usdc/`;\n  } else if (asset === \"ETH\" && ethNetworks.includes(network)) {\n    href = `https://www.bitpont.com/swap/${network}/eth/usdc/`;\n  } else if (asset === \"POL\" && network === \"polygon\") {\n    href = \"https://www.bitpont.com/swap/polygon/pol/usdc/\";\n  } else {\n    return null;\n  }\n\n  return { href, target: \"_blank\", rel: \"noopener noreferrer\" };\n}",
+      "examples": [
+        {
+          "title": "Example",
+          "description": "",
+          "tabs": [
+            {
+              "code": "const link = getBitpontUsdcLinkProps({ asset: \"USDC\", network: \"solana\", destination: \"base\" });\nreturn link && <a {...link}>Review a USDC bridge to Base on Bitpont (fees may apply)</a>;",
+              "title": "Example"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "BitpontUsdcSource": {
+    "src/core/bitpont-usdc.ts": {
+      "filePath": "src/core/bitpont-usdc.ts",
+      "syntaxKind": "TypeAliasDeclaration",
+      "name": "BitpontUsdcSource",
+      "value": "{ asset: \"ETH\"; network: EthNetwork } | { asset: \"POL\"; network: \"polygon\" } | { asset: \"USDC\"; network: UsdcPaymentNetwork } | { asset: \"USDC\"; network: \"avalanche\" | \"solana\"; destination: UsdcPaymentNetwork }",
+      "description": ""
+    }
+  },
+  "EthNetwork": {
+    "src/core/bitpont-usdc.ts": {
+      "filePath": "src/core/bitpont-usdc.ts",
+      "syntaxKind": "TypeAliasDeclaration",
+      "name": "EthNetwork",
+      "value": "'arbitrum' | 'base' | 'ethereum' | 'optimism'",
+      "description": ""
+    }
+  },
+  "UsdcPaymentNetwork": {
+    "src/core/bitpont-usdc.ts": {
+      "filePath": "src/core/bitpont-usdc.ts",
+      "syntaxKind": "TypeAliasDeclaration",
+      "name": "UsdcPaymentNetwork",
+      "value": "EthNetwork | \"polygon\"",
+      "description": ""
+    }
+  },
   "PredictiveSearchQueryInputAttributes": {
     "src/core/predictive-search/form.ts": {
       "filePath": "src/core/predictive-search/form.ts",
